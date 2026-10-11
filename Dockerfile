@@ -92,6 +92,14 @@ RUN hf download "hf://billybuckets/tittdrppp@3d4e10f281c7d0b0a3abeb7b2da3d361585
     install -m 0644 "/tmp/tittdrop-low/wan 2.2 I2V t1ttydr0p_low_noise.safetensors" /ComfyUI/models/loras/t1ttydr0p_low_noise.safetensors && \
     echo "0888e3c1db37d9659e44228e2bed8d7f9fdd6c826d19c566743a74142a1ea11a  /ComfyUI/models/loras/t1ttydr0p_low_noise.safetensors" | sha256sum -c - && \
     rm -rf /tmp/tittdrop-low
+RUN hf download "hf://jacobtaylor00124/runup@7e52821eaab551b7e225d1f0dc8869e8b33350c8/IntimateContact_HIGH.safetensors" --local-dir /tmp/intimate-contact-high --force-download && \
+    install -m 0644 /tmp/intimate-contact-high/IntimateContact_HIGH.safetensors /ComfyUI/models/loras/IntimateContact_HIGH.safetensors && \
+    echo "0707625ccc3830b4f19023961a1eb4f8e3789198a788cb5eac5db7f260697b79  /ComfyUI/models/loras/IntimateContact_HIGH.safetensors" | sha256sum -c - && \
+    rm -rf /tmp/intimate-contact-high
+RUN hf download "hf://jacobtaylor00124/runup@7e52821eaab551b7e225d1f0dc8869e8b33350c8/IntimateContact_LOW.safetensors" --local-dir /tmp/intimate-contact-low --force-download && \
+    install -m 0644 /tmp/intimate-contact-low/IntimateContact_LOW.safetensors /ComfyUI/models/loras/IntimateContact_LOW.safetensors && \
+    echo "40499c390f5f3e4b46d20072dde72faa8a7219c3939171b3a840164cd83bc5b1  /ComfyUI/models/loras/IntimateContact_LOW.safetensors" | sha256sum -c - && \
+    rm -rf /tmp/intimate-contact-low
 RUN echo "Wan model refresh: ${MODEL_REFRESH}" && \
     hf download "${WAN_HIGH_NOISE_MODEL_URI}" --local-dir /tmp/wan-high --force-download && \
     install -m 0644 /tmp/wan-high/split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors /ComfyUI/models/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors && \

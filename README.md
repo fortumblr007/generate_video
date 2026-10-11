@@ -134,14 +134,14 @@ When `catbox_userhash` is supplied, the worker uploads the exact resolved image 
 #### LoRA Configuration
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `lora_presets` | `array` | No | `[]` | Up to two of `assume_the_position`, `airblow`, `clothes_on_off`, `sudden_outfit_change`, and `tittdrop` |
+| `lora_presets` | `array` | No | `[]` | Up to two of `assume_the_position`, `airblow`, `clothes_on_off`, `sudden_outfit_change`, `tittdrop`, and `intimate_contact` |
 
 All preset files are baked into the image. `clothes_on_off` and `sudden_outfit_change` have a high-noise file only; their low-noise node is left at strength 0. No network volume is needed for these LoRAs. The old filename-based `lora_pairs` field is rejected.
 
 #### LoRA Preset Structure
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `name` | `string` | Yes | - | `assume_the_position`, `airblow`, `clothes_on_off`, `sudden_outfit_change`, or `tittdrop` |
+| `name` | `string` | Yes | - | `assume_the_position`, `airblow`, `clothes_on_off`, `sudden_outfit_change`, `tittdrop`, or `intimate_contact` |
 | `high_weight` | `float` | No | `0.8` | High-noise LoRA weight |
 | `low_weight` | `float` | No | `0.7` | Low-noise LoRA weight |
 

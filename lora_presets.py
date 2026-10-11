@@ -26,6 +26,10 @@ PRESETS = {
         "high": "t1ttydr0p_high_noise.safetensors",
         "low": "t1ttydr0p_low_noise.safetensors",
     },
+    "intimate_contact": {
+        "high": "IntimateContact_HIGH.safetensors",
+        "low": "IntimateContact_LOW.safetensors",
+    },
 }
 
 

@@ -52,7 +52,7 @@ class PresetTests(unittest.TestCase):
 
     def test_workflow_chain_for_each_selection(self):
         node_ids = {1: (["282"], ["336"]), 2: (["282", "339"], ["336", "285"])}
-        for names in (("assume_the_position",), ("airblow",), ("airblow", "assume_the_position")):
+        for names in (("assume_the_position",), ("airblow",), ("intimate_contact",), ("airblow", "assume_the_position"), ("intimate_contact", "airblow")):
             with self.subTest(names=names):
                 pairs = resolve_lora_presets({"lora_presets": [{"name": name} for name in names]})
                 workflow_path = WORKFLOW_DIR / f"wan22_{len(names)}lora.json"
@@ -71,15 +71,17 @@ class PresetTests(unittest.TestCase):
                     self.assertEqual([low_nodes[0], 0], prompt[low_nodes[1]]["inputs"]["model"])
 
     def test_high_only_preset_zeros_the_low_node(self):
-        pairs = resolve_lora_presets({"lora_presets": [{"name": "clothes_on_off", "high_weight": 0.9}]})
-        self.assertNotIn("low", pairs[0])
-        prompt = json.loads((WORKFLOW_DIR / "wan22_1lora.json").read_text(encoding="utf-8"))
-        placeholder = prompt["336"]["inputs"]["lora_name"]
-        apply_loras_to_workflow(prompt, pairs, "workflow/wan22_1lora.json")
-        self.assertEqual("Wan_ClothesOnOff_Trend.safetensors", prompt["282"]["inputs"]["lora_name"])
-        self.assertEqual(0.9, prompt["282"]["inputs"]["strength_model"])
-        self.assertEqual(placeholder, prompt["336"]["inputs"]["lora_name"])
-        self.assertEqual(0, prompt["336"]["inputs"]["strength_model"])
+        for name, filename in (("clothes_on_off", "Wan_ClothesOnOff_Trend.safetensors"),):
+            with self.subTest(name=name):
+                pairs = resolve_lora_presets({"lora_presets": [{"name": name, "high_weight": 0.9}]})
+                self.assertNotIn("low", pairs[0])
+                prompt = json.loads((WORKFLOW_DIR / "wan22_1lora.json").read_text(encoding="utf-8"))
+                placeholder = prompt["336"]["inputs"]["lora_name"]
+                apply_loras_to_workflow(prompt, pairs, "workflow/wan22_1lora.json")
+                self.assertEqual(filename, prompt["282"]["inputs"]["lora_name"])
+                self.assertEqual(0.9, prompt["282"]["inputs"]["strength_model"])
+                self.assertEqual(placeholder, prompt["336"]["inputs"]["lora_name"])
+                self.assertEqual(0, prompt["336"]["inputs"]["strength_model"])
 
     def test_client_submits_presets(self):
         client = GenerateVideoClient("test-endpoint", "test-key")

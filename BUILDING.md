@@ -10,6 +10,8 @@ Airblow high/low from `helpfff/airblow` at
 change are high-noise only, from `Chroma111/CivitAI-Archive` at
 `9c1d298e58cb9508f8b85fd71edd7e3dce2ec7c7`. Tittdrop high/low come from
 `billybuckets/tittdrppp` at `3d4e10f281c7d0b0a3abeb7b2da3d3615856701b`.
+Intimate Contact high/low come from `jacobtaylor00124/runup` at
+`7e52821eaab551b7e225d1f0dc8869e8b33350c8`.
 Each file is checked against its pinned SHA-256 during the build. These public
 files do not require a Hugging Face token or a RunPod Network Volume.
 
