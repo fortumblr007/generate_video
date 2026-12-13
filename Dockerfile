@@ -126,11 +126,11 @@ RUN hf download "hf://wxwhj/lora@7dfb4696ffdd9c72a729bf9d9cec424998537eb7/W22_NS
     rm -rf /tmp/posing-nude-low
 RUN hf download "hf://Chitap78/wansf22@1837f61c570ec79960f8996d0ccd46576b1a1523/Cat_Walk_Forward_Wan2.2_I2V_High-A14B_v1.0.safetensors" --local-dir /tmp/catwalk-high --force-download && \
     install -m 0644 /tmp/catwalk-high/Cat_Walk_Forward_Wan2.2_I2V_High-A14B_v1.0.safetensors /ComfyUI/models/loras/Cat_Walk_Forward_Wan2.2_I2V_High-A14B_v1.0.safetensors && \
-    echo "afd3395abc1ae016e0ca06df9a538c6c59032e45f73036508f28319849146ccb  /ComfyUI/models/loras/Cat_Walk_Forward_Wan2.2_I2V_High-A14B_v1.0.safetensors" | sha256sum -c - && \
+    echo "4f456c5af5612484ec9adaf13ab4cfbaaaef5f54b6c907cae9284635ad793aeb  /ComfyUI/models/loras/Cat_Walk_Forward_Wan2.2_I2V_High-A14B_v1.0.safetensors" | sha256sum -c - && \
     rm -rf /tmp/catwalk-high
 RUN hf download "hf://Chitap78/wansf22@1837f61c570ec79960f8996d0ccd46576b1a1523/Cat_Walk_Forward_Wan2.2_I2V_Low-A14B_v1.0.safetensors" --local-dir /tmp/catwalk-low --force-download && \
     install -m 0644 /tmp/catwalk-low/Cat_Walk_Forward_Wan2.2_I2V_Low-A14B_v1.0.safetensors /ComfyUI/models/loras/Cat_Walk_Forward_Wan2.2_I2V_Low-A14B_v1.0.safetensors && \
-    echo "97dde2e692a86a017e10ed8c098885edab372034503d11b86e94cb55164646ad  /ComfyUI/models/loras/Cat_Walk_Forward_Wan2.2_I2V_Low-A14B_v1.0.safetensors" | sha256sum -c - && \
+    echo "6f2c09c5f5b2295a6230e4c49eacaeef2de61ee8958e41d3a807ccae36f0fa93  /ComfyUI/models/loras/Cat_Walk_Forward_Wan2.2_I2V_Low-A14B_v1.0.safetensors" | sha256sum -c - && \
     rm -rf /tmp/catwalk-low
 RUN echo "Wan model refresh: ${MODEL_REFRESH}" && \
     hf download "${WAN_HIGH_NOISE_MODEL_URI}" --local-dir /tmp/wan-high --force-download && \
