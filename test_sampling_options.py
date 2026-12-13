@@ -167,9 +167,11 @@ class LightX2VStrengthTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "low_lora_strength"):
             get_lora_strength({"low_lora_strength": True}, "low_lora_strength", 1.0)
 
-    def test_rejects_zero_and_nonfinite_but_allows_positive_tuning(self):
+    def test_allows_zero_and_rejects_negative_or_nonfinite(self):
+        self.assertEqual(0.0, get_lora_strength({"high_lora_strength": 0}, "high_lora_strength", 0.4))
+        self.assertEqual(0.0, get_lora_strength({"low_lora_strength": 0.0}, "low_lora_strength", 1.0))
         with self.assertRaisesRegex(ValueError, "high_lora_strength"):
-            get_lora_strength({"high_lora_strength": 0}, "high_lora_strength", 0.4)
+            get_lora_strength({"high_lora_strength": -0.1}, "high_lora_strength", 0.4)
         with self.assertRaisesRegex(ValueError, "low_lora_strength"):
             get_lora_strength({"low_lora_strength": float("inf")}, "low_lora_strength", 1.0)
         self.assertEqual(

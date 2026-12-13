@@ -351,8 +351,8 @@ def configure_sampling(prompt, seed, steps, cfg):
 def get_lora_strength(job_input, key, default):
     strength = job_input.get(key, default)
     if (isinstance(strength, bool) or not isinstance(strength, (int, float))
-            or not math.isfinite(strength) or strength <= 0):
-        raise ValueError(f"{key} must be a positive finite number")
+            or not math.isfinite(strength) or strength < 0):
+        raise ValueError(f"{key} must be a non-negative finite number")
     return float(strength)
 
 

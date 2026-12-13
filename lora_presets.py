@@ -30,6 +30,22 @@ PRESETS = {
         "high": "IntimateContact_HIGH.safetensors",
         "low": "IntimateContact_LOW.safetensors",
     },
+    "blowbang": {
+        "high": "bl0wb4ng_v2-HN-000075.safetensors",
+        "low": "bl0wb4ng_v2-LN-000075.safetensors",
+    },
+    "arm_squeeze": {
+        "high": "I2V_armsqueezeboobs_high2.safetensors",
+        "low": "I2V_armsqueezeboobs_low2.safetensors",
+    },
+    "posing_nude": {
+        "high": "W22_NSFW_Posing_Nude_i2v_HN_v2.safetensors",
+        "low": "W22_NSFW_Posing_Nude_i2v_LN_v2.safetensors",
+    },
+    "catwalk": {
+        "high": "Cat_Walk_Forward_Wan2.2_I2V_High-A14B_v1.0.safetensors",
+        "low": "Cat_Walk_Forward_Wan2.2_I2V_Low-A14B_v1.0.safetensors",
+    },
 }
 
 

@@ -134,14 +134,14 @@ When `catbox_userhash` is supplied, the worker uploads the exact resolved image 
 #### LoRA Configuration
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `lora_presets` | `array` | No | `[]` | Up to two of `assume_the_position`, `airblow`, `clothes_on_off`, `sudden_outfit_change`, `tittdrop`, and `intimate_contact` |
+| `lora_presets` | `array` | No | `[]` | Up to two of `assume_the_position`, `airblow`, `clothes_on_off`, `sudden_outfit_change`, `tittdrop`, `intimate_contact`, `blowbang`, `arm_squeeze`, `posing_nude`, and `catwalk` |
 
 All preset files are baked into the image. `clothes_on_off` and `sudden_outfit_change` have a high-noise file only; their low-noise node is left at strength 0. No network volume is needed for these LoRAs. The old filename-based `lora_pairs` field is rejected.
 
 #### LoRA Preset Structure
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `name` | `string` | Yes | - | `assume_the_position`, `airblow`, `clothes_on_off`, `sudden_outfit_change`, `tittdrop`, or `intimate_contact` |
+| `name` | `string` | Yes | - | `assume_the_position`, `airblow`, `clothes_on_off`, `sudden_outfit_change`, `tittdrop`, `intimate_contact`, `blowbang`, `arm_squeeze`, `posing_nude`, or `catwalk` |
 | `high_weight` | `float` | No | `0.8` | High-noise LoRA weight |
 | `low_weight` | `float` | No | `0.7` | Low-noise LoRA weight |
 
@@ -164,7 +164,7 @@ Duplicate or unknown presets and non-finite weights are rejected. First/last-fra
 
 `seed` of `-1` (or omitting `seed`) makes the handler draw a random seed and write it into the high-noise `RandomNoise` node. The low-noise sampler does not take a seed.
 
-`high_lora_strength` and `low_lora_strength` control the baked LightX2V lightning LoRAs on the high-noise and low-noise experts. Both must be positive finite numbers, so LightX2V stays enabled. Set `cfg` to `1.0` with LightX2V; CFG above 1 fights that distill (slower, more artifacts). The worker does not enforce the CFG recommendation.
+`high_lora_strength` and `low_lora_strength` control the baked LightX2V lightning LoRAs on the high-noise and low-noise experts. Both must be finite numbers that are zero or greater. `0` turns that pass's LightX2V weight off. Omitting a field keeps the default. Set `cfg` to `1.0` with LightX2V; CFG above 1 fights that distill (slower, more artifacts). The worker does not enforce the CFG recommendation.
 
 `keep_models_loaded` must be a JSON boolean, not a string. The worker still unloads models when free VRAM is below 4 GiB or about 85% used (or host/cgroup RAM is similarly tight), including a Comfy `/free` call before generation so a previous keep-loaded job cannot OOM the next one. Tune with `MODEL_KEEP_MIN_FREE_VRAM_MB`, `MODEL_KEEP_MAX_VRAM_USED_RATIO`, `MODEL_KEEP_MIN_FREE_RAM_MB`, and `MODEL_KEEP_MAX_RAM_USED_RATIO`. ComfyUI may also selectively evict models during a job when it needs VRAM.
 

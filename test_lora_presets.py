@@ -52,7 +52,7 @@ class PresetTests(unittest.TestCase):
 
     def test_workflow_chain_for_each_selection(self):
         node_ids = {1: (["282"], ["336"]), 2: (["282", "339"], ["336", "285"])}
-        for names in (("assume_the_position",), ("airblow",), ("intimate_contact",), ("airblow", "assume_the_position"), ("intimate_contact", "airblow")):
+        for names in (("assume_the_position",), ("airblow",), ("intimate_contact",), ("blowbang",), ("arm_squeeze",), ("posing_nude",), ("catwalk",), ("airblow", "assume_the_position"), ("intimate_contact", "airblow")):
             with self.subTest(names=names):
                 pairs = resolve_lora_presets({"lora_presets": [{"name": name} for name in names]})
                 workflow_path = WORKFLOW_DIR / f"wan22_{len(names)}lora.json"
