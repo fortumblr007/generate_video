@@ -11,7 +11,13 @@ change are high-noise only, from `Chroma111/CivitAI-Archive` at
 `9c1d298e58cb9508f8b85fd71edd7e3dce2ec7c7`. Tittdrop high/low come from
 `billybuckets/tittdrppp` at `3d4e10f281c7d0b0a3abeb7b2da3d3615856701b`.
 Intimate Contact high/low come from `jacobtaylor00124/runup` at
-`7e52821eaab551b7e225d1f0dc8869e8b33350c8`.
+`7e52821eaab551b7e225d1f0dc8869e8b33350c8`. Blowbang high comes from
+`fdrtyu/High_Blowbang` at `1ccd981177d55df374dca0e538e2766e208a0245` and low
+from `fdrtyu/Low_Blowbang` at `1d8142cbdf40e781f799a169bd023f547d5eb9dc`.
+Arm squeeze high/low come from `TechScribe42/wan22-pub-lora` at
+`3adb9ce114f06587eb5c488618e7d49a7acd9a39`. Posing nude high/low come from
+`wxwhj/lora` at `7dfb4696ffdd9c72a729bf9d9cec424998537eb7`. Catwalk high/low
+come from `Chitap78/wansf22` at `1837f61c570ec79960f8996d0ccd46576b1a1523`.
 Each file is checked against its pinned SHA-256 during the build. These public
 files do not require a Hugging Face token or a RunPod Network Volume.
 
