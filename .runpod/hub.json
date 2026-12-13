@@ -12,7 +12,9 @@
       "gpuCount": 1,
       "gpuIds": "ADA_32_PRO,ADA_48_PRO,AMPERE_48",
       "allowedCudaVersions": [
-        "12.8"
+        "12.8",
+        "12.9",
+        "13.0"
       ]
     }
 }
