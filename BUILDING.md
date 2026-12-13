@@ -3,12 +3,13 @@
 The Dockerfile bakes ComfyUI, its custom nodes, both Wan 2.2 diffusion models,
 the text encoder, VAE, LoRAs, and RIFE checkpoint into one serverless image.
 Plan for a large build and registry upload.
-It also bakes the selectable preset LoRAs. Assume the Position high/low come from
-`Paolo222/DPaint` at `9f4f60c46049c67492dc9e2dbf3aa73fe2d7bbec`, and
-Airblow high/low from `helpfff/airblow` at
+It also bakes the selectable preset LoRAs. Assume the Position high/low are the
+same files as `readyforbj_WAN22_000001250` high/low from
+`creatormirai/AssumethePosition` at `6dc25ae278b05261d7bac5c3b6a87420223db6a9`.
+Airblow high/low come from `helpfff/airblow` at
 `73876392857cd0c3d397ec0656de7e79d2dbd213`. Clothes on/off and Sudden outfit
-change are high-noise only, from `Chroma111/CivitAI-Archive` at
-`9c1d298e58cb9508f8b85fd71edd7e3dce2ec7c7`. Tittdrop high/low come from
+change are high-noise only, from `dnad244/wan_random_loras` at
+`dcc7b8bdb6668741ec4184884a33fac73710d498`. Tittdrop high/low come from
 `billybuckets/tittdrppp` at `3d4e10f281c7d0b0a3abeb7b2da3d3615856701b`.
 Intimate Contact high/low come from `jacobtaylor00124/runup` at
 `7e52821eaab551b7e225d1f0dc8869e8b33350c8`. Blowbang high comes from

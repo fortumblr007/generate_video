@@ -60,12 +60,12 @@ RUN hf download "hf://Comfy-Org/Wan_2.2_ComfyUI_Repackaged/split_files/loras/wan
 RUN hf download "hf://Comfy-Org/Wan_2.2_ComfyUI_Repackaged/split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors" --local-dir /tmp/wan-low-lora --force-download && \
     install -m 0644 /tmp/wan-low-lora/split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors /ComfyUI/models/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors && \
     rm -rf /tmp/wan-low-lora
-RUN hf download "hf://Paolo222/DPaint@9f4f60c46049c67492dc9e2dbf3aa73fe2d7bbec/WAN22_assume_the_position_high.safetensors" --local-dir /tmp/assume-high --force-download && \
-    install -m 0644 /tmp/assume-high/WAN22_assume_the_position_high.safetensors /ComfyUI/models/loras/WAN22_assume_the_position_high.safetensors && \
+RUN hf download "hf://creatormirai/AssumethePosition@6dc25ae278b05261d7bac5c3b6a87420223db6a9/readyforbj_WAN22_000001250_high_noise.safetensors" --local-dir /tmp/assume-high --force-download && \
+    install -m 0644 /tmp/assume-high/readyforbj_WAN22_000001250_high_noise.safetensors /ComfyUI/models/loras/WAN22_assume_the_position_high.safetensors && \
     echo "71c7dc04d49dbcf69da97ece2fe682fa9cfef24818b8fbd7c31d3825cab1543f  /ComfyUI/models/loras/WAN22_assume_the_position_high.safetensors" | sha256sum -c - && \
     rm -rf /tmp/assume-high
-RUN hf download "hf://Paolo222/DPaint@9f4f60c46049c67492dc9e2dbf3aa73fe2d7bbec/WAN22_assume_the_position_low.safetensors" --local-dir /tmp/assume-low --force-download && \
-    install -m 0644 /tmp/assume-low/WAN22_assume_the_position_low.safetensors /ComfyUI/models/loras/WAN22_assume_the_position_low.safetensors && \
+RUN hf download "hf://creatormirai/AssumethePosition@6dc25ae278b05261d7bac5c3b6a87420223db6a9/readyforbj_WAN22_000001250_low_noise.safetensors" --local-dir /tmp/assume-low --force-download && \
+    install -m 0644 /tmp/assume-low/readyforbj_WAN22_000001250_low_noise.safetensors /ComfyUI/models/loras/WAN22_assume_the_position_low.safetensors && \
     echo "7ddba644de1d6822ca7f83d69adce8862218e3841ee69fcc9227ecdbd8161a20  /ComfyUI/models/loras/WAN22_assume_the_position_low.safetensors" | sha256sum -c - && \
     rm -rf /tmp/assume-low
 RUN hf download "hf://helpfff/airblow@73876392857cd0c3d397ec0656de7e79d2dbd213/Airb-high-80.safetensors" --local-dir /tmp/airblow-high --force-download && \
@@ -76,12 +76,12 @@ RUN hf download "hf://helpfff/airblow@73876392857cd0c3d397ec0656de7e79d2dbd213/A
     install -m 0644 /tmp/airblow-low/Airb-low-70.safetensors /ComfyUI/models/loras/Airb-low-70.safetensors && \
     echo "6077e20aa161c9a8619a9aadbf63b5e7d4a737c8683048d7f6653c35a71c0c0e  /ComfyUI/models/loras/Airb-low-70.safetensors" | sha256sum -c - && \
     rm -rf /tmp/airblow-low
-RUN hf download "hf://Chroma111/CivitAI-Archive@9c1d298e58cb9508f8b85fd71edd7e3dce2ec7c7/wan_video/Wan_ClothesOnOff_Trend.safetensors" --local-dir /tmp/clothes-on-off --force-download && \
-    install -m 0644 /tmp/clothes-on-off/wan_video/Wan_ClothesOnOff_Trend.safetensors /ComfyUI/models/loras/Wan_ClothesOnOff_Trend.safetensors && \
+RUN hf download "hf://dnad244/wan_random_loras@dcc7b8bdb6668741ec4184884a33fac73710d498/Wan_ClothesOnOff_Trend.safetensors" --local-dir /tmp/clothes-on-off --force-download && \
+    install -m 0644 /tmp/clothes-on-off/Wan_ClothesOnOff_Trend.safetensors /ComfyUI/models/loras/Wan_ClothesOnOff_Trend.safetensors && \
     echo "a7c10d427736ef18ab414778b54782c62b37bbba17e837da0edcc13c625448c1  /ComfyUI/models/loras/Wan_ClothesOnOff_Trend.safetensors" | sha256sum -c - && \
     rm -rf /tmp/clothes-on-off
-RUN hf download "hf://Chroma111/CivitAI-Archive@9c1d298e58cb9508f8b85fd71edd7e3dce2ec7c7/wan_video/SuddenOutfitChange_V03.safetensors" --local-dir /tmp/sudden-outfit --force-download && \
-    install -m 0644 /tmp/sudden-outfit/wan_video/SuddenOutfitChange_V03.safetensors /ComfyUI/models/loras/SuddenOutfitChange_V03.safetensors && \
+RUN hf download "hf://dnad244/wan_random_loras@dcc7b8bdb6668741ec4184884a33fac73710d498/SuddenOutfitChange_V03.safetensors" --local-dir /tmp/sudden-outfit --force-download && \
+    install -m 0644 /tmp/sudden-outfit/SuddenOutfitChange_V03.safetensors /ComfyUI/models/loras/SuddenOutfitChange_V03.safetensors && \
     echo "50dac77073e92c13ccbdc5e27687df25596b4607d31da72e56a5c343f10f1450  /ComfyUI/models/loras/SuddenOutfitChange_V03.safetensors" | sha256sum -c - && \
     rm -rf /tmp/sudden-outfit
 RUN hf download "hf://billybuckets/tittdrppp@3d4e10f281c7d0b0a3abeb7b2da3d3615856701b/wan 2.2 I2V t1ttydr0p_high_noise.safetensors" --local-dir /tmp/tittdrop-high --force-download && \
