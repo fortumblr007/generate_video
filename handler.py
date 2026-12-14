@@ -701,7 +701,7 @@ def apply_loras_to_workflow(prompt, preset_pairs, workflow_file):
             prompt[low_node_id]["inputs"]["strength_model"] = 0
             logger.info(f"HIGH-only preset {i+1}: low node {low_node_id} strength 0")
 
-def handler(job):
+def run_generation(job):
     saved_input_url = None
     saved_end_input_url = None
     input_upload_warnings = []
@@ -914,20 +914,10 @@ def handler(job):
                 )
 
         logger.error("No video in Comfy history outputs: %s", {k: len(v) for k, v in videos.items()})
-        return build_handler_result(
-            error="No video was found.",
-            saved_input_url=saved_input_url,
-            saved_end_input_url=saved_end_input_url,
-            input_upload_warnings=input_upload_warnings,
-        )
+        raise Exception("No video was found.")
     except Exception as error:
         logger.exception("Job failed: %s", error)
-        return build_handler_result(
-            error=str(error),
-            saved_input_url=saved_input_url,
-            saved_end_input_url=saved_end_input_url,
-            input_upload_warnings=input_upload_warnings,
-        )
+        raise
     finally:
         if ws is not None:
             try:
@@ -935,5 +925,16 @@ def handler(job):
             except Exception as close_error:
                 logger.warning("Failed to close WebSocket: %s", close_error)
         cleanup_job_files(task_id, staged_names)
+
+def handler(job):
+    attempts = 3
+    for attempt in range(1, attempts + 1):
+        try:
+            return run_generation(job)
+        except Exception as error:
+            logger.exception("Job attempt %s/%s failed: %s", attempt, attempts, error)
+            if attempt == attempts:
+                raise
+            time.sleep(20)
 
 runpod.serverless.start({"handler": handler})
