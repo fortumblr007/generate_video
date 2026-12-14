@@ -12,6 +12,7 @@ ARG MODEL_REFRESH=2026-12-13-1
 
 RUN pip install --no-cache-dir -U "huggingface_hub[hf_transfer]" && \
     hf --help > /dev/null
+ENV HF_HUB_ENABLE_HF_TRANSFER=1
 RUN pip install runpod websocket-client
 
 WORKDIR /
