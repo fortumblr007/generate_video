@@ -19,7 +19,7 @@
     }
   ],
   "config": {
-    "gpuTypeId": "NVIDIA A100 80GB PCIe",
+    "gpuTypeId": "NVIDIA A100 80GB PCIe,NVIDIA A100-SXM4-80GB,NVIDIA H100 PCIe,NVIDIA H100 80GB HBM3,NVIDIA H100 NVL,NVIDIA H200,NVIDIA RTX PRO 6000 Blackwell Server Edition,NVIDIA RTX PRO 6000 Blackwell Workstation Edition,NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition,NVIDIA L40S,NVIDIA L40,NVIDIA RTX 6000 Ada Generation,NVIDIA GeForce RTX 5090,NVIDIA A40,NVIDIA RTX A6000,NVIDIA B200",
     "gpuCount": 1,
     "allowedCudaVersions": [
       "13.0",
